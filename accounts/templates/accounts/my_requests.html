@@ -1,0 +1,17 @@
+<h1>My Internship Requests</h1>
+
+{% for item in requests %}
+
+    <div>
+        <p>Company: {{ item.company_name }}</p>
+        <p>Position: {{ item.position }}</p>
+        <p>Status: {{ item.status }}</p>
+    </div>
+
+{% empty %}
+
+    <p>No internship requests yet.</p>
+
+{% endfor %}
+
+<a href="{% url 'create_request' %}">Create Request</a>

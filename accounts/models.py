@@ -1,7 +1,34 @@
 
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.conf import settings
 
+
+class InternshipRequest(models.Model):
+
+    STATUS_CHOICES = [
+        ('Pending', 'Pending'),
+        ('Approved', 'Approved'),
+        ('Rejected', 'Rejected'),
+    ]
+
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE
+    )
+
+    company_name = models.CharField(max_length=200)
+
+    position = models.CharField(max_length=200)
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='Pending'
+    )
+
+    def __str__(self):
+        return f"{self.student.username} - {self.company_name}"
 
 class CustomUser(AbstractUser):
     student_id = models.CharField(max_length=10, blank=True, null=True)

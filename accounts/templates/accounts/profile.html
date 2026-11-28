@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+</head>
+<body>
+    <h1>My Profile</h1>
+
+    <p>Username: {{ user.username }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Student ID: {{ user.student_id }}</p>
+    <p>Faculty: {{ user.faculty }}</p>
+
+    <p>Groups:
+        {% for group in user.groups.all %}
+            {{ group.name }}
+        {% empty %}
+            No assigned role
+        {% endfor %}
+    </p>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>
