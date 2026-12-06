@@ -1,34 +1,37 @@
-<h1>Review Internship Requests</h1>
 
-{% for item in requests %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Internship Requests</title>
+</head>
+<body>
+    <h1>Internship Request Review</h1>
 
-    <div>
-        <h3>{{ item.company_name }}</h3>
+    {% for internship in requests %}
+        <div>
+            <h3>{{ internship.company_name }}</h3>
 
-        <p>Student: {{ item.student.username }}</p>
+            <p>Student: {{ internship.student.username }}</p>
+            <p>Position: {{ internship.position }}</p>
+            <p>Current Status: {{ internship.status }}</p>
 
-        <p>Position: {{ item.position }}</p>
+            <form method="POST"
+                  action="{% url 'update_request_status' internship.id %}">
+                {% csrf_token %}
 
-        <p>Status: {{ item.status }}</p>
+                <select name="status">
+                    <option value="Approved">Approve</option>
+                    <option value="Rejected">Reject</option>
+                </select>
 
-        <form method="POST"
-              action="{% url 'update_request_status' item.id %}">
+                <button type="submit">Update Status</button>
+            </form>
+        </div>
+        <hr>
+    {% empty %}
+        <p>No internship requests available.</p>
+    {% endfor %}
 
-            {% csrf_token %}
-
-            <button name="status" value="Approved">
-                Approve
-            </button>
-
-            <button name="status" value="Rejected">
-                Reject
-            </button>
-
-        </form>
-    </div>
-
-{% empty %}
-
-    <p>No internship requests available.</p>
-
-{% endfor %}
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</body>
+</html>
