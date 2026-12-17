@@ -1,18 +1,53 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Profile</title>
-</head>
-<body>
-    <h1>My Profile</h1>
+{% extends 'accounts/base.html' %}
 
-    <p>Username: {{ user.username }}</p>
-    <p>Email: {{ user.email }}</p>
-    <p>Student ID: {{ user.student_id }}</p>
-    <p>Faculty: {{ user.faculty }}</p>
-    <p>Role: {{ role }}</p>
+{% block title %}My Profile | Internship Portal{% endblock %}
 
-    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
-</body>
-</html>
+{% block content %}
+
+<h1 class="page-title">My Profile</h1>
+<p class="page-subtitle">
+    View your account and academic information.
+</p>
+
+<div class="custom-card">
+    <div class="profile-avatar">
+        <i class="bi bi-person-fill"></i>
+    </div>
+
+    <h4 class="fw-bold">{{ user.username }}</h4>
+    <p class="text-secondary">{{ role }}</p>
+
+    <hr>
+
+    <div class="profile-item">
+        <small class="text-secondary">Username</small>
+        <h6>{{ user.username }}</h6>
+    </div>
+
+    <div class="profile-item">
+        <small class="text-secondary">Email Address</small>
+        <h6>{{ user.email|default:"Not provided" }}</h6>
+    </div>
+
+    <div class="profile-item">
+        <small class="text-secondary">Student ID</small>
+        <h6>{{ user.student_id|default:"Not provided" }}</h6>
+    </div>
+
+    <div class="profile-item">
+        <small class="text-secondary">Faculty</small>
+        <h6>{{ user.faculty|default:"Not provided" }}</h6>
+    </div>
+
+    <div class="profile-item">
+        <small class="text-secondary">Assigned Role</small>
+        <h6>{{ role }}</h6>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="btn-primary-custom mt-4">
+        Back to Dashboard
+    </a>
+</div>
+
+{% endblock %}

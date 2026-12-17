@@ -1,39 +1,120 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Dashboard</title>
-</head>
-<body>
-    <h1>Welcome, {{ user.username }}!</h1>
+{% extends 'accounts/base.html' %}
 
-    <h2>{{ role }} Dashboard</h2>
+{% block title %}Dashboard | Internship Portal{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1 class="page-title">Welcome, {{ user.username }}!</h1>
+    <p class="page-subtitle">
+        Manage your internship activities from your dashboard.
+    </p>
+</div>
+
+<div class="custom-card mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <div class="dashboard-icon mb-0">
+            <i class="bi bi-person-circle"></i>
+        </div>
+
+        <div>
+            <h5 class="fw-bold mb-1">{{ role }} Dashboard</h5>
+            <p class="text-secondary mb-0">
+                You are logged in as {{ role }}.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
 
     {% if role == "Student" %}
-        <h3>My Requests</h3>
-        <p>Submit and track your internship requests.</p>
 
-        <a href="{% url 'create_request' %}">Create Request</a>
-        <br>
-        <a href="{% url 'my_requests' %}">View My Requests</a>
+        <div class="col-md-6">
+            <div class="custom-card">
+                <div class="dashboard-icon">
+                    <i class="bi bi-file-earmark-plus"></i>
+                </div>
+                <h5 class="fw-bold">Create Request</h5>
+                <p class="text-secondary">
+                    Submit a new internship application.
+                </p>
+                <a href="{% url 'create_request' %}"
+                   class="btn-primary-custom">
+                    Create Request
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="custom-card">
+                <div class="dashboard-icon">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+                <h5 class="fw-bold">My Requests</h5>
+                <p class="text-secondary">
+                    View your application status.
+                </p>
+                <a href="{% url 'my_requests' %}"
+                   class="btn-outline-custom">
+                    View Requests
+                </a>
+            </div>
+        </div>
 
     {% elif role == "Lecturer" %}
-        <h3>Review Queue</h3>
-        <p>Review and evaluate student internship requests.</p>
 
-        <a href="{% url 'review_requests' %}">Review Requests</a>
+        <div class="col-md-6">
+            <div class="custom-card">
+                <div class="dashboard-icon">
+                    <i class="bi bi-clipboard-check"></i>
+                </div>
+                <h5 class="fw-bold">Review Queue</h5>
+                <p class="text-secondary">
+                    Evaluate student internship applications.
+                </p>
+                <a href="{% url 'review_requests' %}"
+                   class="btn-primary-custom">
+                    Review Requests
+                </a>
+            </div>
+        </div>
 
     {% elif role == "Admin" %}
-        <h3>User Controls</h3>
-        <p>Manage users and internship records.</p>
 
-        <a href="/admin/">Open Django Admin</a>
+        <div class="col-md-6">
+            <div class="custom-card">
+                <div class="dashboard-icon">
+                    <i class="bi bi-people"></i>
+                </div>
+                <h5 class="fw-bold">User Controls</h5>
+                <p class="text-secondary">
+                    Manage users and internship records.
+                </p>
+                <a href="/admin/" class="btn-primary-custom">
+                    Open Admin Panel
+                </a>
+            </div>
+        </div>
+
     {% endif %}
 
-    <br><br>
-    <a href="{% url 'profile' %}">My Profile</a>
+    <div class="col-md-6">
+        <div class="custom-card">
+            <div class="dashboard-icon">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+            <h5 class="fw-bold">My Profile</h5>
+            <p class="text-secondary">
+                View your personal and academic information.
+            </p>
+            <a href="{% url 'profile' %}" class="btn-outline-custom">
+                View Profile
+            </a>
+        </div>
+    </div>
 
-    <br><br>
-    <a href="{% url 'logout' %}">Logout</a>
-</body>
-</html>
+</div>
+
+{% endblock %}

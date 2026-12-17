@@ -1,19 +1,39 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Internship Request</title>
-</head>
-<body>
-    <h1>Create Internship Request</h1>
+{% extends 'accounts/base.html' %}
 
+{% block title %}Create Request | Internship Portal{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Create Internship Request</h1>
+<p class="page-subtitle">
+    Enter the company and internship position details.
+</p>
+
+<div class="custom-card">
     <form method="POST">
         {% csrf_token %}
-        {{ form.as_p }}
 
-        <button type="submit">Submit Request</button>
+        {% for field in form %}
+            <div class="mb-4">
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-primary-custom">
+            <i class="bi bi-send me-2"></i>
+            Submit Request
+        </button>
+
+        <a href="{% url 'dashboard' %}" class="btn-outline-custom ms-2">
+            Cancel
+        </a>
     </form>
+</div>
 
-    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
-</body>
-</html>
+{% endblock %}
