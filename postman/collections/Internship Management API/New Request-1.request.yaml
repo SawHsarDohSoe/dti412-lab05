@@ -1,0 +1,10 @@
+$kind: http-request
+name: New Request
+url: http://127.0.0.1:8000/api/v1/internships/3/
+method: DELETE
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: "{{auth_password_0wjy}}"
+order: 4000

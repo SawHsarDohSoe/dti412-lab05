@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/v1/internships/
+method: GET
+order: 1000
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: "{{auth_password_0wjy}}"

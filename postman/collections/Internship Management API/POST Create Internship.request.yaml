@@ -1,0 +1,37 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/v1/internships/
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"company_name\": \"Tech Corp\",\r
+
+    \  \"position\": \"Backend Intern\",\r
+
+    \  \"start_date\": \"2027-01-01\",\r
+
+    \  \"end_date\": \"2027-06-01\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: "{{auth_password_0wjy}}"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response body contains expected fields", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("id");
+          pm.expect(jsonData).to.have.property("company_name", "Example Corp");
+          pm.expect(jsonData).to.have.property("position", "Software Engineer Intern");
+          pm.expect(jsonData).to.have.property("status", "PENDING");
+      });
+    language: text/javascript
+order: 2000

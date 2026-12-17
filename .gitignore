@@ -39,3 +39,4 @@ dist/
 # Other
 .DS_Store
 tempCodeRunnerFile.py
+.venv-1/

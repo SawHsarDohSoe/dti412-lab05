@@ -1,0 +1,22 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/v1/internships/3/
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"company_name\": \"Tech Corp Updated\",\r
+
+    \  \"position\": \"Senior Backend Intern\",\r
+
+    \  \"start_date\": \"2027-01-01\",\r
+
+    \  \"end_date\": \"2027-08-01\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: "{{auth_password_0wjy}}"
+order: 3000
