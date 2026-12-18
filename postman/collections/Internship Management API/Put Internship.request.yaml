@@ -1,0 +1,42 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/v1/internships/9/
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"company_name\": \"ABC Technology\",\r
+
+    \    \"position\": \"Junior Web Developer Intern\",\r
+
+    \    \"start_date\": \"2027-01-10\",\r
+
+    \    \"end_date\": \"2027-04-10\"\r
+
+    }"
+auth:
+  type: basic
+  credentials:
+    username: admin
+    password: "{{auth_password_0wjy}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response time is less than 3000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(3000);
+      });
+
+      pm.test("Response body contains expected fields", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("id", 9);
+          pm.expect(jsonData).to.have.property("company_name", "ABC Technology");
+          pm.expect(jsonData).to.have.property("position", "Junior Web Developer Intern");
+          pm.expect(jsonData).to.have.property("start_date", "2027-01-10");
+          pm.expect(jsonData).to.have.property("end_date", "2027-04-10");
+      });
+    language: text/javascript
+order: 5000
